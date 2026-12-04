@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Книги</ui:define>
+
+    <ui:define name="content">
+        <div class="toolbar">
+            <h1>Книги</h1>
+            <h:link outcome="book-form" value="+ Добавить книгу" styleClass="btn"/>
+        </div>
+
+        <h:form id="books">
+            <h:outputText value="Таблицу можно прокрутить вбок →" styleClass="scroll-hint"
+                          rendered="#{not empty bookBean.books}"/>
+            <h:panelGroup layout="block" styleClass="table-wrap" rendered="#{not empty bookBean.books}">
+                <h:dataTable id="table" value="#{bookBean.books}" var="b" styleClass="table">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{b.id}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Название</f:facet>
+                        #{b.title}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Автор</f:facet>
+                        #{b.author.fullName}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Жанр</f:facet>
+                        #{b.genre}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Год издания</f:facet>
+                        #{b.publishYear}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Страниц</f:facet>
+                        #{b.pages}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Действия</f:facet>
+                        <h:link outcome="book-form" value="Изменить" styleClass="btn small">
+                            <f:param name="id" value="#{b.id}"/>
+                        </h:link>
+                        <h:commandButton value="Удалить" action="#{bookBean.delete(b.id)}"
+                                         styleClass="btn small danger"
+                                         onclick="return confirm('Удалить эту книгу?');"/>
+                    </h:column>
+                </h:dataTable>
+            </h:panelGroup>
+
+            <h:outputText value="Книг пока нет." styleClass="empty"
+                          rendered="#{empty bookBean.books}"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

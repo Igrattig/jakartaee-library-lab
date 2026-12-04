@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <!-- book-form.xhtml — новая книга; book-form.xhtml?id=5 — редактирование книги с id 5 -->
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{bookBean.id}"/>
+            <f:viewAction action="#{bookBean.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{empty bookBean.book.id ? 'Новая книга' : 'Редактирование книги'}</ui:define>
+
+    <ui:define name="content">
+        <h1>#{empty bookBean.book.id ? 'Новая книга' : 'Редактирование книги'}</h1>
+
+        <h:form id="form" styleClass="form">
+            <div class="field">
+                <h:outputLabel for="title" value="Название *"/>
+                <h:inputText id="title" value="#{bookBean.book.title}" maxlength="200"/>
+                <h:message for="title" styleClass="field-error"/>
+            </div>
+            <div class="field">
+                <h:outputLabel for="author" value="Автор *"/>
+                <h:selectOneMenu id="author" value="#{bookBean.authorId}"
+                                 required="true" requiredMessage="Выберите автора">
+                    <f:selectItem itemLabel="— выберите автора —" noSelectionOption="true"/>
+                    <f:selectItems value="#{bookBean.authors}" var="a"
+                                   itemValue="#{a.id}" itemLabel="#{a.fullName}"/>
+                </h:selectOneMenu>
+                <h:message for="author" styleClass="field-error"/>
+            </div>
+            <div class="field">
+                <h:outputLabel for="genre" value="Жанр"/>
+                <h:inputText id="genre" value="#{bookBean.book.genre}" maxlength="50"/>
+                <h:message for="genre" styleClass="field-error"/>
+            </div>
+            <div class="field">
+                <h:outputLabel for="publishYear" value="Год издания"/>
+                <h:inputText id="publishYear" value="#{bookBean.book.publishYear}"
+                             converterMessage="Год издания — целое число"/>
+                <h:message for="publishYear" styleClass="field-error"/>
+            </div>
+            <div class="field">
+                <h:outputLabel for="pages" value="Количество страниц"/>
+                <h:inputText id="pages" value="#{bookBean.book.pages}"
+                             converterMessage="Количество страниц — целое число"/>
+                <h:message for="pages" styleClass="field-error"/>
+            </div>
+            <div class="actions">
+                <h:commandButton id="save" value="Сохранить" action="#{bookBean.save}" styleClass="btn"/>
+                <h:link outcome="books" value="Отмена" styleClass="btn secondary"/>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <!-- author-form.xhtml — новый автор; author-form.xhtml?id=3 — редактирование автора с id 3 -->
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="id" value="#{authorBean.id}"/>
+            <f:viewAction action="#{authorBean.load}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="title">#{empty authorBean.author.id ? 'Новый автор' : 'Редактирование автора'}</ui:define>
+
+    <ui:define name="content">
+        <h1>#{empty authorBean.author.id ? 'Новый автор' : 'Редактирование автора'}</h1>
+
+        <h:form id="form" styleClass="form">
+            <div class="field">
+                <h:outputLabel for="fullName" value="ФИО *"/>
+                <h:inputText id="fullName" value="#{authorBean.author.fullName}" maxlength="150"/>
+                <h:message for="fullName" styleClass="field-error"/>
+            </div>
+            <div class="field">
+                <h:outputLabel for="country" value="Страна"/>
+                <h:inputText id="country" value="#{authorBean.author.country}" maxlength="100"/>
+                <h:message for="country" styleClass="field-error"/>
+            </div>
+            <div class="field">
+                <h:outputLabel for="birthYear" value="Год рождения"/>
+                <h:inputText id="birthYear" value="#{authorBean.author.birthYear}"
+                             converterMessage="Год рождения — целое число"/>
+                <h:message for="birthYear" styleClass="field-error"/>
+            </div>
+            <div class="actions">
+                <h:commandButton id="save" value="Сохранить" action="#{authorBean.save}" styleClass="btn"/>
+                <h:link outcome="authors" value="Отмена" styleClass="btn secondary"/>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<!-- Общий шаблон всех страниц: шапка с меню, сообщения, содержимое, подвал -->
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:insert name="metadata"/>
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Учебное приложение Jakarta EE: каталог авторов и книг (JPA, EJB, Faces, PostgreSQL)"/>
+    <link rel="icon" type="image/svg+xml" href="#{request.contextPath}/resources/favicon.svg"/>
+    <title><ui:insert name="title">Главная</ui:insert> — Библиотека</title>
+    <h:outputStylesheet name="css/style.css"/>
+</h:head>
+<h:body>
+    <header class="topbar">
+        <div class="wrap">
+            <h:link outcome="index" value="Библиотека" styleClass="logo"/>
+            <nav>
+                <h:link outcome="authors" value="Авторы"/>
+                <h:link outcome="books" value="Книги"/>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <h:messages globalOnly="true" styleClass="messages"
+                    infoClass="msg msg-info" errorClass="msg msg-error" warnClass="msg msg-warn"/>
+        <ui:insert name="content"/>
+    </main>
+
+    <footer class="wrap footer">
+        Практическая работа №1 · Jakarta EE 11: JPA (данные) → EJB (логика) → Faces (представление) · GlassFish + PostgreSQL
+    </footer>
+</h:body>
+</html>

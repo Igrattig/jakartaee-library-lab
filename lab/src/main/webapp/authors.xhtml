@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Авторы</ui:define>
+
+    <ui:define name="content">
+        <div class="toolbar">
+            <h1>Авторы</h1>
+            <h:link outcome="author-form" value="+ Добавить автора" styleClass="btn"/>
+        </div>
+
+        <h:form id="authors">
+            <h:outputText value="Таблицу можно прокрутить вбок →" styleClass="scroll-hint"
+                          rendered="#{not empty authorBean.authors}"/>
+            <h:panelGroup layout="block" styleClass="table-wrap" rendered="#{not empty authorBean.authors}">
+                <h:dataTable id="table" value="#{authorBean.authors}" var="a" styleClass="table">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{a.id}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">ФИО</f:facet>
+                        #{a.fullName}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Страна</f:facet>
+                        #{a.country}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Год рождения</f:facet>
+                        #{a.birthYear}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Книг</f:facet>
+                        #{a.books.size()}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Действия</f:facet>
+                        <h:link outcome="author-form" value="Изменить" styleClass="btn small">
+                            <f:param name="id" value="#{a.id}"/>
+                        </h:link>
+                        <h:commandButton value="Удалить" action="#{authorBean.delete(a.id)}"
+                                         styleClass="btn small danger"
+                                         onclick="return confirm('Удалить этого автора?');"/>
+                    </h:column>
+                </h:dataTable>
+            </h:panelGroup>
+
+            <h:outputText value="Авторов пока нет." styleClass="empty"
+                          rendered="#{empty authorBean.authors}"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Главная</ui:define>
+
+    <ui:define name="content">
+        <h1>Библиотека</h1>
+        <p class="lead">Учебное приложение с типовой трёхслойной архитектурой Jakarta EE:
+            каталог авторов и их книг с добавлением, редактированием и удалением.</p>
+
+        <div class="cards">
+            <h:link outcome="authors" styleClass="card">
+                <strong>Авторы</strong>
+                <span>Список авторов, добавление, изменение, удаление</span>
+            </h:link>
+            <h:link outcome="books" styleClass="card">
+                <strong>Книги</strong>
+                <span>Список книг, добавление, изменение, удаление</span>
+            </h:link>
+        </div>
+
+        <h2>Как устроено приложение</h2>
+        <div class="table-wrap fluid">
+        <table class="table">
+            <thead>
+            <tr><th>Слой</th><th>Технология</th><th>Классы и файлы</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Данные</td><td>Jakarta Persistence (JPA), EclipseLink, PostgreSQL</td>
+                <td>Author, Book, persistence.xml</td></tr>
+            <tr><td>Бизнес-логика</td><td>Сессионные EJB @Stateless, транзакции контейнера</td>
+                <td>AuthorService, BookService</td></tr>
+            <tr><td>Представление</td><td>Jakarta Faces (Facelets) + CDI</td>
+                <td>AuthorBean, BookBean, *.xhtml</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </ui:define>
+</ui:composition>
