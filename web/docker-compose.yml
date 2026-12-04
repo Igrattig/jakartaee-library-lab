@@ -1,0 +1,71 @@
+# Публичная веб-версия лабораторной «Библиотека».
+# Снаружи доступна только через Caddy проекта w4-letter (сайт по Ведьмаку):
+#   https://library.108-165-184-144.sslip.io:8445/library/
+# Первый раз:  docker network create library-ingress
+# Запуск (из этой папки):  ./build-war.sh && docker compose up -d --build --remove-orphans
+name: library-lab
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "3" }
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 512m
+    cpus: 1.0
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_superuser_password
+    secrets: [pg_superuser_password, library_db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../lab/db:/lab-db:ro                       # скрипты задания 3
+      - ./db/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      # по TCP и от имени приложения: схема создана, пароль подходит
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$(cat /run/secrets/library_db_password)\" psql -h 127.0.0.1 -U library_user -d library -tAc 'SELECT 1 FROM author LIMIT 1' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    networks: [internal]                                    # база видна только приложению
+
+  library:                                                  # не «app»: имя сервиса — DNS-имя в каждой его сети
+    build: .
+    image: library-lab:latest
+    restart: unless-stopped
+    logging: *logging
+    init: true
+    mem_limit: 1280m
+    cpus: 1.5
+    depends_on:
+      db: { condition: service_healthy }
+    secrets: [library_db_password]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost:8080/library/authors.xhtml"]
+      interval: 30s
+      timeout: 10s
+      start_period: 180s
+      retries: 3
+    # Порты не публикуются: 8080 открыт только для Caddy, админка 4848 — только 127.0.0.1 внутри контейнера
+    networks:
+      internal: {}
+      ingress:
+        aliases: [library-app]
+
+networks:
+  internal:
+    internal: true                                          # без выхода наружу
+  ingress:
+    external: true
+    name: library-ingress                                   # общая только с Caddy проекта w4-letter
+
+volumes:
+  pgdata:
+
+secrets:
+  pg_superuser_password:
+    file: ./secrets/pg_superuser_password
+  library_db_password:
+    file: ./secrets/library_db_password

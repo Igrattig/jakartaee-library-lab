@@ -1,0 +1,5 @@
+secrets/
+*.md
+caddy-site.caddy
+public-overlay/
+db/

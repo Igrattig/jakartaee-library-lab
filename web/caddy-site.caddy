@@ -1,0 +1,19 @@
+# --- Учебное приложение «Библиотека» (Jakarta EE): docker compose проект library-lab, agent-main/jakartaee-library-lab/web ---
+http://library.108-165-184-144.sslip.io {
+	redir https://library.108-165-184-144.sslip.io:8445{uri} permanent
+}
+
+library.108-165-184-144.sslip.io:8445 {
+	request_body {
+		max_size 1MB
+	}
+	@app path /library /library/*
+	handle @app {
+		reverse_proxy library-app:8080 {
+			header_down -Server
+		}
+	}
+	handle {
+		redir * /library/ 302
+	}
+}

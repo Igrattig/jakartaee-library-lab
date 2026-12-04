@@ -1,0 +1,12 @@
+    <!-- Публичная версия: свои страницы ошибок вместо стандартных страниц сервера (без стектрейсов) -->
+    <error-page>
+        <exception-type>jakarta.faces.application.ViewExpiredException</exception-type>
+        <location>/expired.html</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/404.html</location>
+    </error-page>
+    <error-page>
+        <location>/error.html</location>
+    </error-page>
