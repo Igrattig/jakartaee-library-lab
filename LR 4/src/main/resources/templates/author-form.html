@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Авторы', ~{::section})}">
+<section>
+    <h1 th:text="${author.id == null ? 'Добавить автора' : 'Изменить автора'}"></h1>
+    <form class="form" method="post" th:object="${author}"
+          th:action="${author.id == null} ? @{/authors/new} : @{/authors/{id}/edit(id=${author.id})}">
+        <div class="field">
+            <label for="fullName">ФИО *</label>
+            <input th:field="*{fullName}" maxlength="150" required>
+            <span class="field-error" th:errors="*{fullName}"></span>
+        </div>
+        <div class="field">
+            <label for="country">Страна</label>
+            <input th:field="*{country}" maxlength="100">
+            <span class="field-error" th:errors="*{country}"></span>
+        </div>
+        <div class="field">
+            <label for="birthYear">Год рождения</label>
+            <input th:field="*{birthYear}" type="number" min="1000" max="2100">
+            <span class="field-error" th:errors="*{birthYear}"></span>
+        </div>
+        <div class="actions">
+            <button class="btn">Сохранить</button>
+            <a class="btn secondary" th:href="@{/authors}">Отмена</a>
+        </div>
+    </form>
+</section>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Каталог', ~{::section})}">
+<section>
+    <h1>Каталог библиотеки</h1>
+    <div class="cards">
+        <a class="card" th:href="@{/authors}"><strong>Авторы</strong><span>Страна, год рождения и количество книг</span></a>
+        <a class="card" th:href="@{/books}"><strong>Книги</strong><span>Автор, жанр, год издания и объём</span></a>
+    </div>
+    <h2>REST API</h2>
+    <div class="cards">
+        <div class="card"><strong>Авторы</strong><a href="/api/authors?format=xml">XML с XSL</a> · <a href="/api/authors?format=json">JSON</a></div>
+        <div class="card"><strong>Книги</strong><a href="/api/books?format=xml">XML с XSL</a> · <a href="/api/books?format=json">JSON</a></div>
+    </div>
+    <h2>Изменения каталога</h2>
+    <div class="cards">
+        <a class="card" href="/changes"><strong>Журнал изменений</strong><span>Последние 100 операций с авторами и книгами</span></a>
+        <a class="card" href="http://127.0.0.1:8025/"><strong>Письма в Mailpit</strong><span>Уведомления о новых книгах</span></a>
+    </div>
+</section>
+</html>

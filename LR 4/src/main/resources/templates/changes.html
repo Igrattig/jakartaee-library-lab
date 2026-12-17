@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Журнал изменений', ~{::section})}">
+<section>
+    <div class="toolbar">
+        <h1>Журнал изменений</h1>
+        <a class="btn" href="/changes">Обновить</a>
+    </div>
+    <p class="lead">Последние 100 операций. Записи поступают через JMS с небольшой задержкой.</p>
+    <p th:if="${changes.empty}">Журнал пока пуст. Добавьте автора или книгу в каталог.</p>
+    <div class="table-wrap" th:unless="${changes.empty}">
+        <table class="table">
+            <thead><tr><th>Время (UTC)</th><th>Операция</th><th>Объект</th><th>Значения полей</th></tr></thead>
+            <tbody>
+            <tr th:each="row : ${changes}">
+                <td th:text="${row.moment}"></td>
+                <td th:text="${row.operation}"></td>
+                <td th:text="|${row.entity_type} №${row.entity_id}|"></td>
+                <td style="white-space:normal;overflow-wrap:anywhere"><code th:text="${row.snapshot}"></code></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</html>

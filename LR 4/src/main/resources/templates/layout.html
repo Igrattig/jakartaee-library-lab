@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content)">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|Библиотека · ${title}|"></title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" th:href="@{/favicon.svg}">
+</head>
+<body>
+<header class="topbar">
+    <div class="wrap">
+        <a class="logo" th:href="@{/}">Библиотека</a>
+        <nav><a th:href="@{/authors}">Авторы</a><a th:href="@{/books}">Книги</a></nav>
+    </div>
+</header>
+<main class="wrap">
+    <div th:if="${message}" class="msg msg-info" role="status" th:text="${message}"></div>
+    <div th:if="${error}" class="msg msg-error" role="alert" th:text="${error}"></div>
+    <th:block th:replace="${content}"/>
+</main>
+<footer class="wrap footer">Практическая работа №4 · Spring REST и JMS, Hibernate и PostgreSQL</footer>
+</body>
+</html>

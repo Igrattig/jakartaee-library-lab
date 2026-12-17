@@ -1,0 +1,21 @@
+name: library-jms-lab
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: spring_library_user
+      POSTGRES_PASSWORD: spring_library_pass
+      POSTGRES_DB: spring_library
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db/02_schema_and_data.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db/03_jms.sql:/docker-entrypoint-initdb.d/jms.sql:ro
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+volumes:
+  data:
