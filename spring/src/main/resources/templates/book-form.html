@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Книги', ~{::section})}">
+<section>
+    <h1 th:text="${book.id == null ? 'Добавить книгу' : 'Изменить книгу'}"></h1>
+    <form class="form" method="post" th:object="${book}"
+          th:action="${book.id == null} ? @{/books/new} : @{/books/{id}/edit(id=${book.id})}">
+        <div class="field">
+            <label for="title">Название *</label>
+            <input th:field="*{title}" maxlength="200" required>
+            <span class="field-error" th:errors="*{title}"></span>
+        </div>
+        <div class="field">
+            <label for="author.id">Автор *</label>
+            <select th:field="*{author.id}" required>
+                <option value="">Выберите автора</option>
+                <option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.fullName}"></option>
+            </select>
+            <a th:if="${authors.empty}" th:href="@{/authors/new}">Сначала добавьте автора</a>
+            <span class="field-error" th:errors="*{author}"></span>
+            <span class="field-error" th:errors="*{author.id}"></span>
+        </div>
+        <div class="field">
+            <label for="genre">Жанр</label>
+            <input th:field="*{genre}" maxlength="50">
+            <span class="field-error" th:errors="*{genre}"></span>
+        </div>
+        <div class="field">
+            <label for="publishYear">Год издания</label>
+            <input th:field="*{publishYear}" type="number" min="1450" max="2100">
+            <span class="field-error" th:errors="*{publishYear}"></span>
+        </div>
+        <div class="field">
+            <label for="pages">Страниц</label>
+            <input th:field="*{pages}" type="number" min="1">
+            <span class="field-error" th:errors="*{pages}"></span>
+        </div>
+        <div class="actions">
+            <button class="btn">Сохранить</button>
+            <a class="btn secondary" th:href="@{/books}">Отмена</a>
+        </div>
+    </form>
+</section>
+</html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Каталог', ~{::section})}">
+<section>
+    <h1>Каталог библиотеки</h1>
+    <div class="cards">
+        <a class="card" th:href="@{/authors}"><strong>Авторы</strong><span>Страна, год рождения и количество книг</span></a>
+        <a class="card" th:href="@{/books}"><strong>Книги</strong><span>Автор, жанр, год издания и объём</span></a>
+    </div>
+</section>
+</html>

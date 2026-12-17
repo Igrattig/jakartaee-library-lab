@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Авторы', ~{::section})}">
+<section>
+    <div class="toolbar">
+        <h1>Авторы</h1>
+        <a class="btn" th:href="@{/authors/new}">Добавить автора</a>
+    </div>
+    <p class="empty" th:if="${authors.empty}">В каталоге пока нет авторов.</p>
+    <div class="table-wrap" th:unless="${authors.empty}">
+        <table class="table">
+            <thead><tr><th>ФИО</th><th>Страна</th><th>Год рождения</th><th>Книг</th><th>Действия</th></tr></thead>
+            <tbody>
+            <tr th:each="item : ${authors}">
+                <td th:text="${item.fullName ?: '—'}"></td>
+                <td th:text="${item.country ?: '—'}"></td>
+                <td th:text="${item.birthYear ?: '—'}"></td>
+                <td th:text="${item.books.size() ?: '—'}"></td>
+                <td>
+                    <a class="btn small secondary" th:href="@{/authors/{id}/edit(id=${item.id})}">Изменить</a>
+                    <form class="inline" method="post" th:action="@{/authors/{id}/delete(id=${item.id})}"
+                          onsubmit="return confirm('Удалить автора?')">
+                        <button class="btn small danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</html>
