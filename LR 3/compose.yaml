@@ -1,0 +1,15 @@
+name: library-rest-lab
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: spring_library_user
+      POSTGRES_PASSWORD: spring_library_pass
+      POSTGRES_DB: spring_library
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db/02_schema_and_data.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  data:
